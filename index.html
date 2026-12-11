@@ -27,7 +27,20 @@ h2,h3{font:700 clamp(1.55rem,2.6vw,2.55rem)/1.08 Georgia,serif;margin:0 0 .55em}
 </style>
 			<title>Mr. M’s Technology Bulletin</title>
 			<meta name="author" content="WordArt.com">
-		</head>
+		<script>
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  // On the first visit, reload once when the network-only worker takes control.
+  if (!navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+  }
+  navigator.serviceWorker.register('./freshness-worker.js', { updateViaCache: 'none' })
+    .catch(error => console.warn('Could not enable fresh page requests.', error));
+}
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload();
+});
+</script>
+</head>
 		<body>
 			<main><header><p class="edition"><time datetime="2026-12-11">Friday, December 11, 2026</time><span>Computer Science Education Week</span></p><h1 class="masthead">Mr. M’s Technology Bulletin</h1><nav aria-label="Sections"><a href="#vocabulary">Word Cloud</a><a href="#bulletins">Weekly Bulletins</a><a href="#hour-of-code">Hour of Code</a></nav></header><div class="front"><section class="cloud-column" aria-labelledby="vocabulary"><h2 id="vocabulary">The computer science word cloud</h2><div class="wordart" data-wordart-src=""></div><section class="controls"><label for="word">Point to a word, tap it, or pick one from the list.</label> <select id="word"><option value="">Pick a word</option></select></section><div id="meaning" role="tooltip" hidden><strong></strong><span></span></div></section><section id="bulletins" aria-labelledby="bulletin-title"><h2 id="bulletin-title">Computer Science Week Bulletins</h2><p>Choose a bulletin to read it at full size.</p><ul><li><a href="bulletins/day-1.webp"><img loading="lazy" src="bulletins/day-1.webp" alt=""><span>Day 1</span><b>Grace Hopper</b><small>How Grace Hopper helped computers understand words</small></a></li><li><a href="bulletins/day-2.webp"><img loading="lazy" src="bulletins/day-2.webp" alt=""><span>Day 2</span><b>Margaret Hamilton</b><small>The flight software behind the Moon landing</small></a></li><li><a href="bulletins/day-3.webp"><img loading="lazy" src="bulletins/day-3.webp" alt=""><span>Day 3</span><b>Steve Wozniak and Steve Jobs</b><small>How did the computer become personal?</small></a></li><li><a href="bulletins/day-4.webp"><img loading="lazy" src="bulletins/day-4.webp" alt=""><span>Day 4</span><b>Linus Torvalds</b><small>The Linux you use every day</small></a></li><li><a href="bulletins/day-5.webp"><img loading="lazy" src="bulletins/day-5.webp" alt=""><span>Day 5</span><b>Tim Berners-Lee</b><small>The story of the first website</small></a></li></ul></section></div><section class="activities" aria-labelledby="hour-of-code"><h3 id="hour-of-code">Hour of Code Activities</h3><ul><li><a href="https://studio.code.org/flappy/1?login_required=true">Flappy</a></li><li><a href="https://studio.code.org/courses/pixelation/units/1/lessons/1/levels/1?login_required=true">Pixelation</a></li><li><a href="https://studio.code.org/courses/basketball/units/1/lessons/1/levels/1?login_required=true">Basketball</a></li><li><a href="https://studio.code.org/hoc/1?login_required=true">Classic Maze</a></li><li><a href="https://studio.code.org/courses/starwarsblocks/units/1/lessons/1/levels/1?login_required=true">Star Wars (Blocks)</a></li><li><a href="https://studio.code.org/courses/artist/units/1/lessons/1/levels/1?login_required=true">Artist</a></li></ul></section></main>
 <script>
